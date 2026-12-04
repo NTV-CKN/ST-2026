@@ -115,9 +115,8 @@ async function kiemTraThongBaoBatBuoc(page: Page): Promise<void> {
 
 // Số dòng hiện tại trong bảng
 async function demDong(page: Page): Promise<number> {
-  const rows = page.getByRole('row');
-  await expect(rows.first()).toBeVisible();
-  return rows.count();
+  await page.waitForLoadState('networkidle');
+  return page.getByRole('row').count();
 }
 
 test.beforeEach(async ({ page }) => {
@@ -221,7 +220,7 @@ test('Add-DeliveryAddress-6: đủ các trường, bỏ Số điện thoại', a
   await expect(dongTheo(page, d.hoTen)).toHaveCount(0);
 });
 
-// Số điện thoại sai định dạng (chạy từng trường hợp)
+// Số điện thoại sai định dạng (kiểm tra các trường hợp trong cùng một test)
 const sdtSaiDinhDang: Array<[string, string]> = [
   ['thiếu số (5 số)', '12345'],
   ['thiếu 1 số (9 số)', '037887240'],
@@ -230,21 +229,23 @@ const sdtSaiDinhDang: Array<[string, string]> = [
   ['có ký tự đặc biệt', '0378@#$%03'],
 ];
 
-for (const [moTa, sdtSai] of sdtSaiDinhDang) {
-  test(`Add-DeliveryAddress-7: SĐT sai định dạng - ${moTa}`, async ({ page }) => {
-    const d = duLieuMoi();
-    clear.push(d.chiTiet);
-    await vaoTrangDiaChi(page);
-    await themDiaChi(page, { ...d, sdt: sdtSai });
+test('Add-DeliveryAddress-7: SĐT sai định dạng', async ({ page }) => {
+  for (const [moTa, sdtSai] of sdtSaiDinhDang) {
+    await test.step(moTa, async () => {
+      const d = duLieuMoi();
+      clear.push(d.chiTiet);
+      await vaoTrangDiaChi(page);
+      await themDiaChi(page, { ...d, sdt: sdtSai });
 
-    // Bên dưới ô "Số điện thoại" hiện thông báo sai định dạng
-    await expect(page.getByText(THONG_BAO_SAI_DINH_DANG).first()).toBeVisible();
+      // Bên dưới ô "Số điện thoại" hiện thông báo sai định dạng
+      await expect(page.getByText(THONG_BAO_SAI_DINH_DANG).first()).toBeVisible();
 
-    // Địa chỉ không được thêm
-    await page.goto(TRANG_DIA_CHI);
-    await expect(dongTheo(page, d.chiTiet)).toHaveCount(0);
-  });
-}
+      // Địa chỉ không được thêm
+      await page.goto(TRANG_DIA_CHI);
+      await expect(dongTheo(page, d.chiTiet)).toHaveCount(0);
+    });
+  }
+});
 
 // Chỉ chọn Tỉnh/Thành -> thông báo bắt buộc
 test('Add-DeliveryAddress-8: chỉ chọn Tỉnh/Thành phố', async ({ page }) => {
