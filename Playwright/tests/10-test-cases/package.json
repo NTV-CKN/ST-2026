@@ -1,0 +1,13 @@
+{
+  "name": "group06-selected-test-cases",
+  "private": true,
+  "scripts": {
+    "run:vu": "powershell -NoProfile -ExecutionPolicy Bypass -File Group06_23130390_NguyenTruongVu\\run.ps1",
+    "run:tin": "powershell -NoProfile -ExecutionPolicy Bypass -File Group06_23130333_NguyenTrongTin\\run.ps1",
+    "run:thi": "powershell -NoProfile -ExecutionPolicy Bypass -File Group06_23130309_PhanVanThi\\run.ps1",
+    "run:duy": "powershell -NoProfile -ExecutionPolicy Bypass -File Group06_23130081_TranQuangDuy\\run.ps1",
+    "run:toan": "powershell -NoProfile -ExecutionPolicy Bypass -File Group06_23130335_DoQuangToan\\run.ps1",
+    "run:all": "powershell -NoProfile -ExecutionPolicy Bypass -File run-cases.ps1 -Member All",
+    "list:all": "powershell -NoProfile -ExecutionPolicy Bypass -File run-cases.ps1 -Member All -List"
+  }
+}

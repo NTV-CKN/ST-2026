@@ -1,0 +1,77 @@
+Danh sách yêu cầu đã điền title từ Excel. Phần của Vũ dùng mã thật bạn vừa gửi nên đã thay cho các mã `DEF-*` mình gán tạm ở lượt trước.
+
+## Yêu cầu
+
+Tạo package `tests/10-test-cases/` trong Playwright. Mỗi thành viên có một thư mục riêng (ví dụ `Group06_23130390_NguyenTruongVu`) chứa 1 script chạy đúng 10 test case dưới đây. Có thể chạy độc lập 10 test của từng người, hoặc chạy chung cả 50 test. **Tuyệt đối không sửa code trong `tests/`**, chỉ tham khảo để lấy logic. Cuối cùng tạo `README.md` hướng dẫn cấu hình dự án, cách chạy chung và script demo 50 test case của 5 thành viên.
+
+### 1. NguyenTruongVu: tham khảo `tests/Group06_23130390_NguyenTruongVu`
+| Mã test case | Title |
+|---|---|
+| PROD_MGT_List-3 | Kiểm tra tìm kiếm sản phẩm chính xác theo Mã ID |
+| PROD_MGT_Variant-5 | Kiểm tra trùng SKU với CSDL cửa hàng (Phía Server /check-sku) |
+| PROD_MGT_Variant-6 | Kiểm tra tự động đồng bộ Giá Min/Max và Tổng tồn kho lên Sản phẩm cha |
+| PROD_MGT_Edit-3 | Kiểm tra cập nhật Giá và Tồn kho của biến thể thành công |
+| PROD_MGT_Delete-2 | Kiểm tra xóa Sản phẩm có đơn hàng (Cơ chế Snapshot đơn hàng) |
+| ARTICLE_MGT_List-4 | Kiểm tra tìm kiếm bài báo với từ khóa không tồn tại |
+| ARTICLE_MGT_Comment-6 | Kiểm tra đăng bình luận thành công và lưu trạng thái pending |
+| WISHLIST_Add-2/3 | Add-2: Kiểm tra Guest bấm Thêm vào Wishlist bị chuyển hướng sang Đăng nhập. Add-3: Kiểm tra điều hướng quay lại trang sản phẩm sau khi Guest đăng nhập |
+| WISHLIST_Move-1 | Kiểm tra Chuyển sản phẩm sang Giỏ hàng với số lượng hợp lệ |
+| WISHLIST_DB-1 | Kiểm tra Ràng buộc duy nhất uq_wishlist_user_product trong CSDL |
+
+### 2. NguyenTrongTin: tham khảo `tests/Group06_23130333_NguyenTrongTin`
+| Mã test case | Title |
+|---|---|
+| AUTH_Login-6 | Kiểm tra đăng nhập thành công tài khoản Customer (role = 2) |
+| AUTH_Login-7 | Kiểm tra đăng nhập thành công tài khoản Admin (role = 1) |
+| AUTH_Login-4 | Kiểm tra đăng nhập thất bại do sai Username/Email hoặc Mật khẩu |
+| AUTH_Login-5 | Kiểm tra đăng nhập thất bại do tài khoản bị khóa (Status = locked) |
+| USER_MGT_Add-2 | Kiểm tra validation client - Bỏ trống các trường bắt buộc |
+| USER_MGT_Add-4 | Kiểm tra ràng buộc độ mạnh của Mật khẩu (8-16 ký tự, chữ hoa, số, ký tự đặc biệt) |
+| USER_MGT_Add-6 | Kiểm tra trùng Username/Email qua endpoint check client |
+| USER_MGT_List-2 | Kiểm tra tìm kiếm và lọc danh sách User theo Username/Email |
+| ADM_SHOP_AUTH-01 | Kiểm tra chặn truy cập GET /admin/shop-info khi chưa đăng nhập |
+| ADM_SHOP_CREATE-01 | Kiểm tra thêm mới cửa hàng thành công khi bỏ trống trường tùy chọn (Tên, địa chỉ, số điện thoại,..) |
+
+### 3. PhanVanThi: tham khảo `tests/Group06_23130309_PhanVanThi`
+| Mã test case | Title |
+|---|---|
+| Filter-Price-1 | Lọc kết quả tìm kiếm theo khoảng giá "Dưới 100.000đ" |
+| Filter-Price-6 | Kiểm tra mốc 100.000đ không bị lọt hoặc trùng giữa hai khoảng giá |
+| Filter-GUI-1 | Kiểm tra giao diện và giá trị mặc định của bộ lọc sau khi tìm kiếm |
+| Add-DeliveryAddress-1 | Thêm địa chỉ giao hàng với nội dung đầy đủ |
+| Add-DeliveryAddress-2 | Thêm địa chỉ giao hàng mới nội dung trống (các trường dữ liệu không điền gì) |
+| Add-DeliveryAddress-7 | Thêm địa chỉ giao hàng với trường "Số điện thoại" không đúng định dạng (số lượng số chưa đúng, dữ liệu có text, ký tự đặc biệt) |
+| GUI-BankAccount-1 | Kiểm tra giao diện và giá trị mặc định của trang Quản lý tài khoản ngân hàng |
+| Add-BankAccount-1 | Thêm tài khoản ngân hàng với đầy đủ các trường hợp lệ |
+| Add-BankAccount-2 | Thêm tài khoản ngân hàng khi để trống tất cả các trường |
+| Add-BankAccount-6 | Thêm tài khoản ngân hàng với Chủ tài khoản chỉ gồm ký tự đặc biệt |
+
+### 4. TranQuangDuy: tham khảo `tests/Group06_23130081_TranQuangDuy`
+| Mã test case | Title |
+|---|---|
+| USER_KEY_Create_09 | Kiểm tra thêm khóa RSA thành công |
+| USER_KEY_Create_05 | Kiểm tra public key sai định dạng Base64 |
+| USER_KEY_Create_07 | Kiểm tra chọn RSA nhưng dán khóa DSA |
+| USER_KEY_View_03 | Kiểm tra hiển thị khóa đang hoạt động |
+| PAY_View_02 | Kiểm tra truy cập trang thanh toán khi chưa đăng nhập |
+| PAY_Checkout_01 | Kiểm tra đặt hàng thành công với thanh toán khi nhận hàng |
+| PAY_Checkout_02 | Kiểm tra đặt hàng thành công với thanh toán ngân hàng |
+| PAY_Checkout_05 | Kiểm tra đặt hàng khi số lượng bằng đúng tồn kho |
+| SIGN_View_01 | Kiểm tra giao diện trang ký và thông tin khóa |
+| SIGN_Confirm_01 | Kiểm tra ký đơn thành công với khóa RSA |
+
+### 5. DoQuangToan: tham khảo `tests/Group06_23130335_DoQuangToan`
+| Mã test case | Title |
+|---|---|
+| VOUCHER_Create_Success_001 | Tạo voucher thành công |
+| VOUCHER_EmptyCode_001 | Không nhập mã voucher |
+| VOUCHER_DuplicateCode_001 | Tạo voucher với mã đã tồn tại |
+| VOUCHER_Percentage_001 | Tạo voucher giảm giá theo phần trăm |
+| CART_AddToCart_Success_001 | Thêm sản phẩm thành công |
+| CART_AddToCart_OutOfStock_001 | Không thêm sản phẩm hết hàng |
+| CART_AddToCart_ExceedStock_001 | Không thêm vượt tồn kho |
+| CART_AddToCart_Guest_001 | Thêm sản phẩm khi chưa đăng nhập |
+| CART_AddToCart_Duplicate_001 | Thêm lại sản phẩm đã có |
+| CART_AddToCart_VariantSelected_001 | Thêm sản phẩm có biến thể |
+
+
