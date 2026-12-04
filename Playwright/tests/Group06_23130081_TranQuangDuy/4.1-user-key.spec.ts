@@ -35,9 +35,9 @@ function appUrl(path) {
 
 function installAppNavigation(page) {
   const goto = page.goto.bind(page);
-  page.goto = (url, options) => goto(
+  page.goto = (url, options = {}) => goto(
     typeof url === 'string' && url.startsWith('/') ? appUrl(url) : url,
-    options,
+    { waitUntil: 'domcontentloaded', ...options },
   );
   return page;
 }
