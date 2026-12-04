@@ -197,7 +197,7 @@ CREATE TABLE `contact_shops`  (
 -- ----------------------------
 -- Records of contact_shops
 -- ----------------------------
-INSERT INTO `contact_shops` VALUES (1, 'Phụ Kiện Công Nghệ', 'Đại Học Nông Lâm, tp HCM, Linh Trung, Thủ Đức', '0793189034', '0232323889', 'pkcn.sp@gmail.com', NULL, NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1);
+INSERT INTO `contact_shops` VALUES (1, 'Phụ Kiện Công Nghệ', 'Đại Học Nông Lâm, tp HCM, Linh Trung, Thủ Đức', '0793189034', '0232323889', 'pkcn.sp@gmail.com', NULL, NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1);
 
 -- ----------------------------
 -- Table structure for info_banks
@@ -1981,13 +1981,31 @@ CREATE TABLE `vouchers`  (
 -- ----------------------------
 INSERT INTO `vouchers` (`id`, `code`, `name`, `description`, `discount_type`, `discount_value`, `max_discount_amount`, `min_order_value`, `usage_limit`, `usage_limit_per_user`, `used_count`, `start_date`, `end_date`, `status`, `created_by`, `create_date`, `update_date`) VALUES
 (1, 'PKCN20', 'ĐẠI LỄ', 'KHÔNG SAO', 'FIXED', 0.02, 24985.00, 50000.00, 2, 1, 1, '2026-11-05 16:00:00', '2026-11-21 16:00:00', 1, 32, '2026-11-05 16:02:00', '2026-11-09 15:28:00'),
-(2, 'TN1817', 'AinBirt', 'Quan trọng', 'PERCENT', 0.50, NULL, 5000.00, NULL, 1, 0, '2026-11-04 15:00:00', '2026-12-12 15:00:00', 1, 32, '2026-11-09 15:03:00', NULL),
-(3, 'TN1718', 'FA', 'SAD', 'PERCENT', 0.01, NULL, 4989.00, 1, 1, 0, '2026-11-09 17:00:00', '2026-11-28 17:00:00', 1, 32, '2026-11-09 17:00:00', '2026-11-10 05:01:00'),
-(4, 'KACM', 'không', 'không', 'PERCENT', 0.09, 50000.00, 122000.00, 4, 10, 0, '2026-11-10 02:00:00', '2026-11-26 02:00:00', 1, 32, '2026-11-10 02:01:00', '2026-11-10 03:55:00'),
+(2, 'TN1817', 'AinBirt', 'Quan trọng', 'PERCENT', 0.50, NULL, 5000.00, NULL, 1, 0, '2026-11-04 15:00:00', '2026-12-22 15:00:00', 1, 32, '2026-11-09 15:03:00', NULL),
+(3, 'TN1718', 'FA', 'SAD', 'PERCENT', 0.01, NULL, 4999989.00, 1, 1, 0, '2026-11-09 17:00:00', '2026-12-28 17:00:00', 1, 32, '2026-11-09 17:00:00', '2026-11-10 05:01:00'),
+(4, 'KACM', 'không', 'không', 'PERCENT', 0.09, 50000.00, 122000.00, 4, 10, 0, '2026-11-10 02:00:00', '2026-12-26 02:00:00', 1, 32, '2026-11-10 02:01:00', '2026-11-10 03:55:00'),
 (42, 'HETHAN', 'HETHAN', 'ĐÃ HẾT HẠN', 'PERCENT', 0.28, NULL, 5000.00, NULL, 1, 0, '2026-11-03 04:00:00', '2026-11-08 04:00:00', 1, 32, '2026-11-10 04:01:00', NULL),
-(43, 'CHUATOINGAY', 'CHƯA TỚI', 'CHƯA TỚI START', 'PERCENT', 0.60, NULL, 5000.00, NULL, 1, 0, '2026-12-06 04:00:00', '2026-12-19 04:00:00', 1, 32, '2026-11-10 04:02:00', NULL),
-(44, 'VOUCHERHETLU', 'Voucher hết lượt s', 'hết', 'PERCENT', 0.90, NULL, 5000.00, 1, 1, 1, '2026-11-10 04:00:00', '2026-12-05 04:00:00', 1, 32, '2026-11-10 04:02:00', '2026-11-10 04:30:00'),
+(43, 'CHUATOINGAY', 'CHƯA TỚI', 'CHƯA TỚI START', 'PERCENT', 0.60, NULL, 5000.00, NULL, 1, 0, '2026-12-06 04:00:00', '2027-12-19 04:00:00', 1, 32, '2026-11-10 04:02:00', NULL),
+(44, 'VOUCHERHETLU', 'Voucher hết lượt s', 'hết', 'PERCENT', 0.90, NULL, 5000.00, 1, 1, 1, '2026-11-10 04:00:00', '2026-12-25 04:00:00', 1, 32, '2026-11-10 04:02:00', '2026-11-10 04:30:00'),
 (45, 'VUOTGIOIHANM', 'Vượt giới hạn mỗi', 'vgh', 'PERCENT', 1.00, NULL, 4988.00, NULL, 1, 1, '2026-11-10 04:00:00', '2027-01-02 04:00:00', 1, 32, '2026-11-10 04:04:00', '2026-11-10 04:47:00');
+
+-- Bổ sung voucher VINHVIEN
+INSERT INTO `vouchers` (`id`, `code`, `name`, `description`, `discount_type`, `discount_value`, `max_discount_amount`, `min_order_value`, `usage_limit`, `usage_limit_per_user`, `used_count`, `start_date`, `end_date`, `status`, `created_by`, `create_date`, `update_date`) VALUES
+(46, 'VINHVIEN', 'VINHVIEN', 'VINHVIEN', 'PERCENT', 2.00, NULL, 4991.00, NULL, 100, 6, '2026-11-10 05:00:00', '2027-01-03 05:00:00', 1, 32, '2026-11-10 05:00:00', '2026-11-27 16:20:00');
+
+-- Thêm dữ liệu vào bảng voucher_products (với voucher_id = 2)
+INSERT INTO `voucher_products` (`voucher_id`, `product_id`) VALUES
+(2, 43),
+(2, 50),
+(2, 107),
+(2, 126),
+(2, 173);
+
+-- Thêm dữ liệu vào bảng voucher_categories (với voucher_id = 2)
+INSERT INTO `voucher_categories` (`voucher_id`, `category_id`) VALUES
+(2, 9),
+(2, 16),
+(2, 18);
 
 -- ----------------------------
 -- Table structure for wishlists
@@ -2161,19 +2179,19 @@ INSERT INTO `contact_shops`
 (`id`, `shop_name`, `shop_address`, `shop_phone_number`, `shop_hotline`, `shop_email`, `facebook_url`, `instagram_url`, `img_url`, `status`)
 VALUES
 -- 1. Trụ sở chính (hiển thị danh sách & cập nhật thông tin)
-(1, 'Phụ Kiện Công Nghệ - Trụ Sở Chính', 'Đại Học Nông Lâm, TP.HCM', '0793189034', '0232323889', 'pkcn.sp@gmail.com', 'https://facebook.com/phukiencongnghe', 'https://instagram.com/phukiencongnghe', 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(1, 'Phụ Kiện Công Nghệ - Trụ Sở Chính', 'Đại Học Nông Lâm, TP.HCM', '0793189034', '0232323889', 'pkcn.sp@gmail.com', 'https://facebook.com/phukiencongnghe', 'https://instagram.com/phukiencongnghe', 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 2. Chi nhánh Tân Bình ([ADM_SHOP_SRCH-01]: tìm chính xác ID 5 hoặc SĐT 0901234567)
-(5, 'Chi Nhánh Tân Bình', '12 Cộng Hòa, Phường 4, Q. Tân Bình, TP.HCM', '0901234567', '19005555', 'tanbinh@pkcn.com', NULL, NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(5, 'Chi Nhánh Tân Bình', '12 Cộng Hòa, Phường 4, Q. Tân Bình, TP.HCM', '0901234567', '19005555', 'tanbinh@pkcn.com', NULL, NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 3. Chi nhánh Cầu Giấy ([ADM_SHOP_SRCH-02]: tìm tương đối "Cầu Giấy")
-(6, 'Chi Nhánh Cầu Giấy', '101 Cầu Giấy, Phường Quan Hoa, Hà Nội', '0906666666', '19006666', 'caugiay@pkcn.com', 'https://facebook.com/pkcn.caugiay', NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(6, 'Chi Nhánh Cầu Giấy', '101 Cầu Giấy, Phường Quan Hoa, Hà Nội', '0906666666', '19006666', 'caugiay@pkcn.com', 'https://facebook.com/pkcn.caugiay', NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 4. Chi nhánh Thủ Đức ([ADM_SHOP_DEL-03]: xóa shop ID 3)
-(3, 'Chi Nhánh Thủ Đức (Shop Test Xóa)', '789 Võ Văn Ngân, TP. Thủ Đức, TP.HCM', '0903333333', '19003333', NULL, NULL, NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(3, 'Chi Nhánh Thủ Đức (Shop Test Xóa)', '789 Võ Văn Ngân, TP. Thủ Đức, TP.HCM', '0903333333', '19003333', NULL, NULL, NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 5. Chi nhánh Quận 3 ([ADM_SHOP_EDIT-03], [ADM_SHOP_EDIT-04])
-(2, 'Chi Nhánh Quận 3', '456 Lê Văn Sỹ, Q. 3, TP.HCM', '0902222222', '19002222', 'q3@pkcn.com', NULL, NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(2, 'Chi Nhánh Quận 3', '456 Lê Văn Sỹ, Q. 3, TP.HCM', '0902222222', '19002222', 'q3@pkcn.com', NULL, NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 6. Test Security XSS ([ADM_SHOP_SEC-02])
-(10, '<script>alert("XSS_Test")</script>', 'Playwright address XSS Test', '0929999999', '1929999999', NULL, NULL, NULL, 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1),
+(10, '<script>alert("XSS_Test")</script>', 'Playwright address XSS Test', '0929999999', '1929999999', NULL, NULL, NULL, 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1),
 -- 7. Test link MXH ([ADM_SHOP_SEC-01])
-(11, 'Chi Nhánh Đà Nẵng', '50 Nguyễn Văn Linh, Đà Nẵng', '0908888888', '19008888', 'danang@pkcn.com', 'https://facebook.com/pkcn.danang', 'https://instagram.com/pkcn.danang', 'https://phukiencongnghe.com.vn/wp-content/uploads/2025/06/PhuKienCongNghe_logo-300x199.png.webp', 1);
+(11, 'Chi Nhánh Đà Nẵng', '50 Nguyễn Văn Linh, Đà Nẵng', '0908888888', '19008888', 'danang@pkcn.com', 'https://facebook.com/pkcn.danang', 'https://instagram.com/pkcn.danang', 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/7/24/doraemonthemovienobitassteampoweredtimemachinevisual-1784892002852972672530.png', 1);
 
 -- ============================================================
 -- BỔ SUNG ĐƠN HÀNG CHO SẢN PHẨM 3 / BIẾN THỂ 5 (NF-2100, giá 1.000.000đ)
