@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b892cc42-7948-4a61-bbd4-b8073e5ce187" name="Changes" comment="" />
+    <list default="true" id="b892cc42-7948-4a61-bbd4-b8073e5ce187" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -45,9 +47,8 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "23130333__NguyenTrongTin",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/nam_4/Kiểm thử/test_pkcn_v2/screenshots/Group06_23130333_NguyenTrongTin/evidence-defect/DEF-AUTH-1",
+    "last_opened_file_path": "D:/nam_4/Kiểm thử/ST_2026/ST-2026/reports/Group06_23130333_NguyenTrongTin",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -58,6 +59,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\nam_4\Kiểm thử\ST_2026\ST-2026\reports\Group06_23130333_NguyenTrongTin" />
       <recent name="D:\nam_4\Kiểm thử\test_pkcn_v2\screenshots\Group06_23130333_NguyenTrongTin" />
       <recent name="D:\nam_4\Kiểm thử\test_pkcn_v2\screenshots\Group06_23130333_NguyenTrongTin\evidence-defect\DEF-AUTH-1" />
       <recent name="D:\nam_4\Kiểm thử\test_pkcn_v2\reports\Group06_23130333_NguyenTrongTin" />

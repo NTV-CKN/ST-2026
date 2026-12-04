@@ -36,9 +36,9 @@ function appUrl(path) {
 
 function installAppNavigation(page) {
   const goto = page.goto.bind(page);
-  page.goto = (url, options) => goto(
+  page.goto = (url, options = {}) => goto(
     typeof url === 'string' && url.startsWith('/') ? appUrl(url) : url,
-    options,
+    { waitUntil: 'domcontentloaded', ...options },
   );
   return page;
 }
@@ -555,6 +555,7 @@ test('SIGN_Confirm_06 — Ký đơn thành công với khóa DSA', async ({ logi
   await signPage.signWith(signature);
   await waitForDialogs(dialogs, 1);
   expect(dialogs[0].message).toBe('Xác nhận chữ ký số thành công! Đơn hàng đã được ký bảo vệ.');
+  await expect(page).toHaveURL(new RegExp(`/order-success\\?orderId=${O.DSA}`));
 
   const order = await orders.orderById(O.DSA);
   expect(order.status_order).toBe('signed');
@@ -694,6 +695,7 @@ test('SIGN_Status_01 — Ký lại sau khi Admin sửa đơn', async ({ login })
   await signPage.signWith(signature);
   await waitForDialogs(dialogs, 1);
   expect(dialogs[0].message).toBe('Xác nhận chữ ký số thành công! Đơn hàng đã được ký bảo vệ.');
+  await expect(page).toHaveURL(new RegExp(`/order-success\\?orderId=${O.O1}`));
 
   const order = await orders.orderById(O.O1);
   expect(order.status_order).toBe('signed');
