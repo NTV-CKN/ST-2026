@@ -5,8 +5,8 @@ Các file SQL có **cùng cấu trúc bảng và cùng dữ liệu** (gồm seed
 | File | URL ảnh | Dùng khi |
 |---|---|---|
 | `old.sql` | URL gốc lấy từ nhiều CDN bên ngoài (Shopee, phukiencongnghe.com.vn, cellphones, phukienpc, fptshop…). Một số link có thể chậm hoặc không còn truy cập được. | Chỉ để lưu bản gốc / đối chiếu. **Không dùng để chạy test.** |
-| `pkcn_sau_gop.sql` | Mọi URL ảnh đã thay bằng **một URL duy nhất** (ảnh trên `cdn2.tuoitre.vn`). Mọi sản phẩm hiển thị cùng một hình. | Chỉ khi test không cần phân biệt ảnh giữa các sản phẩm. |
-| `pkcn_sau_gop_new_images.sql` | Giống `pkcn_sau_gop.sql`, nhưng mỗi dòng trong `product_images` có **một URL ảnh riêng, không trùng**, dạng `https://picsum.photos/seed/test-{N}/400/300`. | **Dùng để chạy Playwright / demo** (mặc định). |
+| `pkcn_sau_gop.sql (Cũ)` | Mọi URL ảnh đã thay bằng **một URL duy nhất** (ảnh trên `cdn2.tuoitre.vn`). Mọi sản phẩm hiển thị cùng một hình. | Chỉ khi test không cần phân biệt ảnh giữa các sản phẩm. |
+| `pkcn_sau_gop.sql (File hiện tại` | Giống `pkcn_sau_gop.sql (Cũ)`, nhưng mỗi dòng trong `product_images` có **một URL ảnh riêng, không trùng**, dạng `https://picsum.photos/seed/test-{N}/400/300`. | **Dùng để chạy Playwright / demo** (mặc định). |
 
 ## Vì sao có hai bước thay URL
 
