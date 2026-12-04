@@ -1,0 +1,17 @@
+GitHub Repository: [NTV-CKN/ST-2026](https://github.com/NTV-CKN/ST-2026) |
+Google Sheets — Function Analysis, Test Scenarios và Test Cases: https://docs.google.com/spreadsheets/d/1asN5gPe-CZio1kLf8N7VyRRrNl6zAEO7igiMU2418Ik/edit?usp=sharing |
+Google Sheets — Task Assignment & Progress: https://docs.google.com/spreadsheets/d/1XT97l-DQHPB918dteabhmXci5zc8rulamJVl8bBZ1VU/edit?usp=sharing |
+Google Sheets — Defect List: https://docs.google.com/spreadsheets/d/1pu4eO4PcPpt1HC0Wu5sDI-Gl6mfVx4teKOq78CVnZ-k/edit?usp=sharing |
+Google Slides — Final Presentation: https://docs.google.com/presentation/d/1SBlWPl65Rj5cqYuC17EFqp7ngjN-8TV-SZOwOSTB264/edit?usp=sharing |
+Google Drive — Test Reports, Screenshots, Logs và Evidence | https://drive.google.com/drive/folders/13hsNK4rWgg2ovWd4y-uA70Al3RGL3pNZ?usp=sharing |
+Website được chọn để kiểm thử | http://localhost:8080/pkcn/
+
+## Thành viên
+
+| Mã sinh viên | Thành viên | GitHub Username | Phạm vi kiểm thử |
+|---|---|---|---|
+| 23130081 | Trần Quang Duy | Tran-qandy1710 | Khóa người dùng, thanh toán, xác nhận đơn hàng |
+| 23130309 | Phan Văn Thi | thiphan2301 | Địa chỉ giao hàng, tìm kiếm nâng cao, tài khoản ngân hàng |
+| 23130333 | Nguyễn Trọng Tín | NTT-CKN1 | Quản lý người dùng, xác thực, quản lý cửa hàng |
+| 23130335 | Đỗ Quang Toàn | Tent23 | Quản lý đơn hàng, giỏ hàng, voucher |
+| 23130390 | Nguyễn Trường Vũ | NTV-CKN | Quản lý sản phẩm, bài viết, wishlist |
