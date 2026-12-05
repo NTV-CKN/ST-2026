@@ -37,6 +37,28 @@ Hoặc chạy script của một thành viên trực tiếp:
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/10-test-cases/Group06_23130390_NguyenTruongVu/run.ps1
 ```
 
+## Chạy riêng theo ID test case
+
+Dùng `-Case` để chọn một hoặc nhiều ID. Có thể chỉ định member tường minh, hoặc để runner tự nhận diện thành viên từ ID:
+
+```powershell
+# Chạy đúng một ID, runner tự suy ra thành viên
+npm --prefix tests/10-test-cases run run:case -- -Case PROD_MGT_List-3
+
+# Chỉ liệt kê test sẽ chạy, không thực thi
+npm --prefix tests/10-test-cases run run:case -- -Case WISHLIST_Move-1 -List
+
+# Chọn nhiều ID cho một thành viên
+npm --prefix tests/10-test-cases run run:case -- -Member PhanVanThi -Case Filter-Price-1,Filter-Price-6
+
+# Qua script riêng của thành viên
+npm --prefix tests/10-test-cases run run:vu -- -Case ARTICLE_MGT_Comment-6 -List
+```
+
+Để chọn nhiều ID, truyền danh sách phân tách bằng dấu phẩy trong cùng tham số `-Case`. Nếu ID được yêu cầu phụ thuộc ID khác theo quan hệ đã khai báo, runner tự thêm các prerequisite theo chuỗi và chỉ chọn chúng, không chạy toàn bộ 10 case của thành viên. Ví dụ, chọn `WISHLIST_Move-1` sẽ chọn thêm `WISHLIST_View-4` và `WISHLIST_Add-4`; chọn `USER_MGT_Add-6` sẽ chọn thêm `USER_MGT_Add-1`.
+
+Nếu muốn chọn cả nhóm 10 case của một thành viên thì dùng lệnh trong phần trước mà không truyền `-Case`. `-Member All` vẫn chọn bộ 50 case yêu cầu và các prerequisite của chúng.
+
 ## Chạy demo nhóm
 
 ```powershell
@@ -45,10 +67,11 @@ npm --prefix tests/10-test-cases run run:all
 
 Script chung dùng Playwright `--grep` để chọn các ID trong yêu cầu và bổ sung prerequisite được khai báo trong spec. Các prerequisite được chạy trong cùng lượt để những case phụ thuộc có thể tự xác định Passed/Blocked. Bảng yêu cầu có 50 dòng/nhóm, nhưng `WISHLIST_Add-2/3` của NguyenTruongVu là hai test ID riêng; do đó runner chọn **51 test đích + 6 prerequisite = 57 test**. Đây là số test được chọn, không phải cam kết rằng tất cả sẽ Passed.
 
-Có thể kiểm tra danh sách test được chọn mà không thực thi thao tác trên ứng dụng:
+Có thể kiểm tra danh sách test được chọn mà không thực thi thao tác trên ứng dụng bằng `-List`, áp dụng cho cả chạy nhóm lẫn chọn ID riêng:
 
 ```powershell
 npm --prefix tests/10-test-cases run list:all
+npm --prefix tests/10-test-cases run run:case -- -Case USER_MGT_Add-6 -List
 ```
 
 ## Ghi chú ánh xạ và giới hạn
