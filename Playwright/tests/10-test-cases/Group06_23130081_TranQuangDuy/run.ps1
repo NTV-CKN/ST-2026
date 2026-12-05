@@ -1,4 +1,19 @@
+param(
+  [Alias('Cases', 'Id')]
+  [string[]]$Case,
+  [Alias('DryRun')]
+  [switch]$List
+)
+
 $ErrorActionPreference = 'Stop'
 $runner = Join-Path $PSScriptRoot '..\run-cases.ps1'
-& powershell -NoProfile -ExecutionPolicy Bypass -File $runner -Member TranQuangDuy
+$runnerArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $runner, '-Member', 'TranQuangDuy')
+if ($Case) {
+  $runnerArgs += '-Case'
+  $runnerArgs += $Case
+}
+if ($List) {
+  $runnerArgs += '-List'
+}
+& powershell @runnerArgs
 exit $LASTEXITCODE
